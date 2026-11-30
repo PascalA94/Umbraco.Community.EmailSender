@@ -157,16 +157,26 @@ Built from the research note and the recorded docs examples, not run live. Unkno
 - **Partial acceptance (Mandrill, SMTP2GO).** The send still fails (a recipient was rejected), but the error now says the others were accepted and not to resend to them.
 - **Graph request size [unverified].** A reviewer recalled a payload limit near 4 MB for Graph REST calls, below the package's 35 MB request cap, so an email with attachments under 3 MB each could still be refused by Graph. Not checked; the failure is a clear HTTP error. Carried.
 
-### Task 11: Postmark live check (partial, 2026-11-24)
+### Task 11: Postmark live check (partial, 2026-11-24 on 18; 2026-11-30 on 17)
 
 - **Option:** a Postmark **Sandbox server** (accepts and black-holes mail; Activity shows Delivered). Account on the free Developer plan, pending approval.
-- **Site:** the demo on the 18 line (18.3 floor) only. **Not yet run on 17.** Content notification and Forms workflow **not run**.
+- **Sites:** the demo on the 18 line (18.3 floor) on 2026-11-24, and on the 17 line (17.8 floor) on 2026-11-30, each with its own SQLite database. Content notification run on 17 only. Forms workflow **not run** on either.
 - **Health check:** "Postmark accepted the server token." (core's SMTP check fails as documented).
 - **Invite:** sent, accepted by Postmark in 163 ms, message id starts `332eb13a`; Activity shows "Umbraco: Invitation" Processed then Delivered.
 - **Password reset:** sent, accepted in 148 ms, message id starts `3a60a692`; Activity shows "Umbraco: Reset Password" Processed then Delivered.
-- **`Expires`:** accepted (both sends returned 2xx with the header present). **Link tracking and the link left unchanged: not checked** (message bodies not opened).
-- **Negatives (wrong token, 12 MB attachment, `Provider` removed): not run.** Log grep for addresses (plan Step 5): not run.
+- **`Expires`:** accepted (both sends returned 2xx with the header present).
+- **Link tracking (17, content notification):** the raw source in Postmark Activity holds the plain `https://localhost:44331/umbraco/...` links, with no tracking redirect, so tracking stayed off. Invite and reset bodies on 17 and all bodies on 18 were not opened.
+- **Umbraco 17 run (2026-11-30, Sandbox server, Developer plan pending approval):**
+  - Health check: "Postmark accepted the server token."
+  - Invite: accepted, message id starts `1c43f225`, 174 ms. Reset: accepted, `e7e7eac9`, 158 ms. Content notification (Publish on a page the admin subscribed to): accepted, `59380db3`, 534 ms.
+  - Activity shows all three Processed then Delivered ("sandbox blackhole"). From and Reply-To were the configured address.
+  - The demo admin's email had to be changed to an address on the From domain, for the same 412 rule noted below.
+- **Negatives (17, 2026-11-30):**
+  - Wrong token: the health check showed "Postmark rejected the server token."; a password reset returned HTTP 500 with the logged message "Postmark rejected the email: HTTP 401, ErrorCode 10. Check EmailSender:Postmark:ServerToken." No address, subject or token in the log.
+  - `Provider` removed: no EmailSender log lines, a password reset returned HTTP 200 and Umbraco's own SMTP path (pickup folder) wrote the message.
+  - 12 MB attachment: **not run**.
+- **Log grep (plan Step 5, 17 run):** the demo log held no token, no recipient address, no subject and no reset or invite link. Not repeated on 18.
 - **Surprises:**
   - The demo's `Umbraco:CMS:Global:Smtp:From` overrides `EmailSender:From` (core sets From on every message), so a demo needs both set; the first two attempts failed with `ErrorCode 400` (From not a sender signature on the account).
   - A Sandbox server on an account pending approval still enforces "recipients must share the From domain" (`ErrorCode 412`); the package hint for 412 worked as intended. The 400 error carries no hint (small improvement, deferred).
-- **Label:** stays "Built from the provider's docs and checked against recorded examples" until the 17 run, the negatives and the content notification are recorded.
+- **Label:** unchanged for now. Still missing against the plan's Step 2 and 5: the content notification and bodies on 18, the Forms workflow, and the 12 MB attachment. Pascal decides whether this is enough for "Verified live" or whether those run first.

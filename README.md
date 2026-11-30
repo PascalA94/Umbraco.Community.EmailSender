@@ -112,7 +112,7 @@ Free tiers are as of November 2026 and change. Check the provider's own pricing 
 
 Create a server, use its **Server API token** (the narrowest key that can send; not the account token), and give the sending domain a verified signature. With `DisableLinkTracking` on, each message is sent with `TrackLinks` set to `None` and `TrackOpens` off. Rotate a token in the server's API Tokens tab. Free tier (as of November 2026): the Developer plan, 100 a month, no card. While the account is pending approval, recipients must share the From domain. Postmark keeps the body of sent messages in its activity log, invite and reset links included.
 
-What has been run live: on 2026-11-24, on Umbraco 18 only, against a Postmark Sandbox server, the health check passed and an invite and a password-reset email were accepted. Umbraco 17, link tracking, content notifications and the failure cases were not checked, so the label stays as it is.
+What has been run live: against a Postmark Sandbox server, the health check passed and an invite and a password-reset email were accepted on Umbraco 18 (2026-11-24) and on Umbraco 17 (2026-11-30). On 17 a content notification was also accepted, its links were not rewritten, and a wrong token and a removed `Provider` behaved as documented. Not checked: content notifications on 18, a Forms workflow email, and large attachments, so the label stays as it is.
 
 ### Azure Communication Services
 
