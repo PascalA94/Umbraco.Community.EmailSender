@@ -157,10 +157,10 @@ Built from the research note and the recorded docs examples, not run live. Unkno
 - **Partial acceptance (Mandrill, SMTP2GO).** The send still fails (a recipient was rejected), but the error now says the others were accepted and not to resend to them.
 - **Graph request size [unverified].** A reviewer recalled a payload limit near 4 MB for Graph REST calls, below the package's 35 MB request cap, so an email with attachments under 3 MB each could still be refused by Graph. Not checked; the failure is a clear HTTP error. Carried.
 
-### Task 11: Postmark live check (partial, 2026-11-24 on 18; 2026-11-30 on 17)
+### Task 11: Postmark live check (2026-11-24 on 18; 2026-11-30 on 17 and 18)
 
 - **Option:** a Postmark **Sandbox server** (accepts and black-holes mail; Activity shows Delivered). Account on the free Developer plan, pending approval.
-- **Sites:** the demo on the 18 line (18.3 floor) on 2026-11-24, and on the 17 line (17.8 floor) on 2026-11-30, each with its own SQLite database. Content notification run on 17 only. Forms workflow **not run** on either.
+- **Sites:** the demo on the 18 line (18.3 floor) on 2026-11-24, and on the 17 line (17.8 floor) on 2026-11-30, each with its own SQLite database. Content notification run on both lines (2026-11-30). Forms workflow **not run** on either.
 - **Health check:** "Postmark accepted the server token." (core's SMTP check fails as documented).
 - **Invite:** sent, accepted by Postmark in 163 ms, message id starts `332eb13a`; Activity shows "Umbraco: Invitation" Processed then Delivered.
 - **Password reset:** sent, accepted in 148 ms, message id starts `3a60a692`; Activity shows "Umbraco: Reset Password" Processed then Delivered.
@@ -179,4 +179,5 @@ Built from the research note and the recorded docs examples, not run live. Unkno
 - **Surprises:**
   - The demo's `Umbraco:CMS:Global:Smtp:From` overrides `EmailSender:From` (core sets From on every message), so a demo needs both set; the first two attempts failed with `ErrorCode 400` (From not a sender signature on the account).
   - A Sandbox server on an account pending approval still enforces "recipients must share the From domain" (`ErrorCode 412`); the package hint for 412 worked as intended. The 400 error carries no hint (small improvement, deferred).
-- **Label:** unchanged for now. Still missing against the plan's Step 2 and 5: the content notification and bodies on 18, the Forms workflow, and the 12 MB attachment. Pascal decides whether this is enough for "Verified live" or whether those run first.
+- **Umbraco 18 content notification (2026-11-30):** the admin subscribed to Publish on a page and published it; accepted, message id starts `83edd5c1`, 647 ms; Activity shows Processed then Delivered. No address or token in the demo log.
+- **Label:** **Verified live** (Pascal's decision, 2026-11-30). Not covered, and said so in the README: a Forms workflow email, a 12 MB attachment, and delivery to a real inbox (Sandbox black-holes mail).
