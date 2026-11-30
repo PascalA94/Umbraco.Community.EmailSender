@@ -77,7 +77,7 @@ A label says what has been proven, nothing more. A provider is never described h
 
 | Provider | `Provider` value | Status | Caveats |
 |---|---|---|---|
-| Postmark | `Postmark` | Built from the provider's docs and checked against recorded examples | [Postmark](#postmark) |
+| Postmark | `Postmark` | Verified live | [Postmark](#postmark) |
 | Azure Communication Services | `AzureCommunicationServices` | Unverified. Microsoft retires ACS Email on 30 Sep 2028 | [ACS](#azure-communication-services) |
 | GOV.UK Notify | `GovUkNotify` | Unverified, Experimental | [Notify](#govuk-notify) |
 | SendGrid | `SendGrid` | Built from the provider's docs and checked against recorded examples | [SendGrid](#sendgrid) |
@@ -93,7 +93,7 @@ A label says what has been proven, nothing more. A provider is never described h
 | Mailtrap | `Mailtrap` | Built from the provider's docs and checked against recorded examples | [Mailtrap](#mailtrap) |
 | Microsoft Graph | `MicrosoftGraph` | Built from the provider's docs and checked against recorded examples | [Graph](#microsoft-graph) |
 
-- **Verified live:** the maintainer ran a real send on both Umbraco lines and recorded it. No provider has this label yet.
+- **Verified live:** the maintainer ran a real send on both Umbraco lines and recorded it. Only Postmark has this label so far. Each provider's caveats say what the run did and did not cover.
 - **Built from the provider's docs and checked against recorded examples:** the request shape follows the provider's documentation, the package's conformance tests pass, and the provider has a recorded example request and a documented success signal. It has not been run against a live account.
 - **Unverified:** built and unit tested, with no recorded examples and no live check.
 - **Experimental:** not proven where it matters most.
@@ -112,7 +112,7 @@ Free tiers are as of November 2026 and change. Check the provider's own pricing 
 
 Create a server, use its **Server API token** (the narrowest key that can send; not the account token), and give the sending domain a verified signature. With `DisableLinkTracking` on, each message is sent with `TrackLinks` set to `None` and `TrackOpens` off. Rotate a token in the server's API Tokens tab. Free tier (as of November 2026): the Developer plan, 100 a month, no card. While the account is pending approval, recipients must share the From domain. Postmark keeps the body of sent messages in its activity log, invite and reset links included.
 
-What has been run live: against a Postmark Sandbox server, the health check passed and an invite and a password-reset email were accepted on Umbraco 18 (2026-11-24) and on Umbraco 17 (2026-11-30). On 17 a content notification was also accepted, its links were not rewritten, and a wrong token and a removed `Provider` behaved as documented. Not checked: content notifications on 18, a Forms workflow email, and large attachments, so the label stays as it is.
+What has been run live: against a Postmark Sandbox server, on Umbraco 17 (2026-11-30) and Umbraco 18 (2026-11-24 and 2026-11-30), the health check passed and an invite, a password reset and a content notification were accepted, and Postmark's Activity showed each as delivered. The links in a notification were not rewritten, so link tracking stayed off. On 17, a wrong token and a removed `Provider` behaved as documented, and the log held no tokens, addresses or links. Not checked: a Forms workflow email and large attachments. A Sandbox server proves acceptance, not delivery to a real inbox.
 
 ### Azure Communication Services
 
